@@ -130,6 +130,7 @@ perpanjang 1 tahun +Rp15.000.</p>
 
 
 
+
 <!-- QC-FINAL-20261213 -->
 <style>
 .kelopak{display:none!important}
@@ -149,7 +150,7 @@ nav a{flex:1 1 0;min-width:0;font-size:9.5px}
 #musikBtn{position:static;display:none;flex:1 1 0;min-width:0;height:auto;border-radius:0;background:transparent!important;color:inherit;font-size:19px;padding:6px 0}
 body.buka #musikBtn{display:block}
 #musikBtn small{display:block;font:700 9.5px system-ui}
-body.nav-sembunyi nav{transform:translate(-50%,120%);opacity:0;pointer-events:none}
+nav{opacity:0;pointer-events:none;transform:translate(-50%,120%)}body.nav-tampil nav{opacity:1;pointer-events:auto;transform:translate(-50%,0)}body.nav-sembunyi nav{transform:translate(-50%,120%)!important;opacity:0!important;pointer-events:none!important}
 nav{transition:transform .3s,opacity .3s}
 .note{opacity:1;color:inherit}
 body.basic .note{color:#454236}body.premium .note{color:#e9e1c6}
@@ -174,6 +175,7 @@ body.basic #musikBtn{color:#14532d}body.premium #musikBtn{color:#e8cf7a}
  var wrap=document.querySelector('.wrap');if(wrap&&badge&&sampul){var b2=badge.cloneNode(true);wrap.insertBefore(b2,wrap.firstChild);}if(wrap&&paket&&sampul){var p2=paket.cloneNode(true);wrap.insertBefore(p2,wrap.firstChild);}
  var nav=document.querySelector('nav'),musik=document.getElementById('musikBtn');
  if(nav&&musik){musik.innerHTML='♪<small>Musik</small>';nav.appendChild(musik);}
+ addEventListener('scroll',function(){document.body.classList.toggle('nav-tampil',scrollY>80);},{passive:true});
  var form=document.querySelector('form');
  if(form&&'IntersectionObserver' in window){
   new IntersectionObserver(function(es){document.body.classList.toggle('nav-sembunyi',es[0].isIntersecting);},{threshold:.08}).observe(form);
