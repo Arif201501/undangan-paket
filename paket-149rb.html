@@ -19,7 +19,7 @@ h1{font-size:44px;line-height:1.12;font-weight:600}
 h2{font-size:30px;margin-bottom:14px}
 h3{font-size:21px;margin-bottom:6px}
 .card{border-radius:20px;padding:24px 20px;margin:16px 0;text-align:center}
-.btn{display:inline-block;white-space:nowrap;max-width:100%;border:0;cursor:pointer;text-decoration:none;font:700 16px system-ui;padding:15px 30px;border-radius:999px;margin:10px 4px}
+.btn{display:inline-block;max-width:100%;overflow-wrap:break-word;border:0;cursor:pointer;text-decoration:none;font:700 16px system-ui;padding:15px 30px;border-radius:999px;margin:10px 4px}
 .btn-kecil{padding:11px 20px;font-size:14px}
 .gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .gal img{width:100%;height:120px;object-fit:cover;border-radius:12px;cursor:pointer}
@@ -42,6 +42,7 @@ nav a i{display:block;font-style:normal;font-size:19px}
 #toast.tampil{opacity:1}
 #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:80;display:none;align-items:center;justify-content:center}
 #lightbox img{max-width:94%;max-height:88%;border-radius:14px}
+#btnBuka{white-space:nowrap}
 #musikBtn{position:fixed;bottom:92px;right:14px;z-index:50;width:48px;height:48px;border-radius:50%;border:0;font-size:20px;cursor:pointer;display:none}
 body.buka #musikBtn{display:block}
 .note{font-size:13.5px;opacity:.75}
@@ -190,7 +191,7 @@ Gedung Serbaguna Senayan, Jakarta Pusat</p>
 <h3 style="margin-top:18px">Ucapan Tamu</h3><div class="ucapan" id="daftarUcapan"></div></div>
 
 <a class="btn" target="_blank" rel="noopener"
-href="https://wa.me/6281234567890?text=Assalamu%27alaikum%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Nadia%20%26%20Rizky%20(contoh)">💬 Konfirmasi via WhatsApp (tamu sepuh)</a>
+href="https://wa.me/6281234567890?text=Assalamu%27alaikum%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Nadia%20%26%20Rizky%20(contoh)">💬 Konfirmasi via WhatsApp</a>
 <p class="note">Rekap contoh tersimpan di perangkat ini. Versi asli terekap untuk mempelai.
 Nomor WhatsApp contoh.</p></section>
 <section><div class="card"><h3>Isi Paket Rp149.000</h3><ul>
@@ -214,7 +215,7 @@ Nadia &amp; Rizky · Contoh paket Rp149.000 · Masa aktif 1 tahun</footer>
 <noscript><style>#sampul{display:none}body{overflow:auto}nav{display:flex!important}</style></noscript>
 <script>
 const q=new URLSearchParams(location.search);
-const tamu=(q.get('to')||'Bapak/Ibu/Saudara/i').slice(0,60);
+const mentah=q.get('to')||'Bapak/Ibu/Saudara/i';const tamu=mentah.length>60?mentah.slice(0,59).trimEnd()+'…':mentah;
 document.querySelectorAll('.nama-tamu').forEach(e=>e.textContent=tamu);
 const inp=document.getElementById('nama'); if(inp&&q.get('to')) inp.value=tamu;
 const audio=document.getElementById('musik');
@@ -222,7 +223,7 @@ function toast(t){const e=document.getElementById('toast');e.textContent=t;e.cla
 function buka(){
   const s=document.getElementById('sampul'); s.classList.add('pecah');
   setTimeout(()=>{s.classList.add('hilang');document.body.classList.add('buka');
-    audio.play().then(()=>{document.getElementById('musikBtn').textContent='❚❚'}).catch(()=>{});
+    audio.play().then(()=>{document.getElementById('musikBtn').innerHTML='❚❚<small>Musik</small>'}).catch(()=>{});
     window.scrollTo(0,0);}, document.body.classList.contains('premium')?650:60);
 }
 document.getElementById('btnBuka').addEventListener('click',buka);
@@ -232,9 +233,9 @@ document.getElementById('musikBtn').addEventListener('click',function(){
   else{audio.pause();this.textContent='♪'}});
 const vid=document.querySelector('video');let musikSebelumVideo=false;
 if(vid){vid.addEventListener('play',()=>{musikSebelumVideo=!audio.paused;
-    audio.pause();document.getElementById('musikBtn').textContent='♪'});
+    audio.pause();document.getElementById('musikBtn').innerHTML='♪<small>Musik</small>'});
   const lanjut=()=>{if(musikSebelumVideo){musikSebelumVideo=false;
-    audio.play().then(()=>{document.getElementById('musikBtn').textContent='❚❚'}).catch(()=>{})}};
+    audio.play().then(()=>{document.getElementById('musikBtn').innerHTML='❚❚<small>Musik</small>'}).catch(()=>{})}};
   vid.addEventListener('pause',lanjut);vid.addEventListener('ended',lanjut);}
 const target=new Date('2027-06-12T08:00:00+07:00').getTime();
 function tick(){let d=Math.max(0,target-Date.now());
@@ -278,4 +279,62 @@ document.getElementById('btnRSVP').addEventListener('click',()=>{
   tampilRSVP();toast('Terima kasih, konfirmasi Anda tercatat');
   document.getElementById('ucapan').value='';
 });
-</script></body></html>
+</script>
+
+
+
+<!-- QC-FINAL-20261213 -->
+<style>
+.kelopak{display:none!important}
+.badge,.paket{position:static;display:inline-block;margin:14px 6px 0}
+body{text-align:center}
+.wrap{text-align:left;padding-bottom:120px}
+section{scroll-margin-bottom:96px}
+#sampul{padding-top:76px}
+#sampul .badge,#sampul .paket{position:absolute;top:12px;margin:0}
+#sampul .badge{right:12px}#sampul .paket{left:12px}
+.nama-tamu{overflow-wrap:anywhere;line-height:1.35}
+.gal{grid-template-columns:1fr 1fr}
+.gal img{height:auto;aspect-ratio:4/5;object-position:center 16%}
+.hero-img,.foto{object-position:center 16%}
+.btn{border-radius:16px;white-space:normal;text-align:center;line-height:1.35;min-height:48px}
+nav a{flex:1 1 0;min-width:0;font-size:9.5px}
+#musikBtn{position:static;display:none;flex:1 1 0;min-width:0;height:auto;border-radius:0;background:transparent!important;color:inherit;font-size:19px;padding:6px 0}
+body.buka #musikBtn{display:block}
+#musikBtn small{display:block;font:700 9.5px system-ui}
+body.nav-sembunyi nav{transform:translate(-50%,120%);opacity:0;pointer-events:none}
+nav{transition:transform .3s,opacity .3s}
+.note{opacity:1;color:inherit}
+body.basic .note{color:#454236}body.premium .note{color:#e9e1c6}
+body.basic .kicker{color:#6b5208}
+h1,h2{overflow-wrap:anywhere}
+
+#btnBuka{position:sticky;bottom:14px;z-index:5}
+body.nama-panjang .hero-img{height:190px}
+body.nama-panjang h1{font-size:34px}
+body.nama-panjang .nama-tamu{font-size:18px!important}
+nav a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+nav a i{font-size:17px}
+body.basic #musikBtn{color:#14532d}body.premium #musikBtn{color:#e8cf7a}
+#musikBtn small{font-size:9px}
+@media(max-width:380px){h1{font-size:36px}.qrbox{flex-direction:column}.cd b{font-size:21px}}
+</style>
+<script>
+(function(){
+ if(new URLSearchParams(location.search).get('to')&&new URLSearchParams(location.search).get('to').length>42)document.body.classList.add('nama-panjang');
+ var sampul=document.getElementById('sampul'),badge=document.querySelector('.badge'),paket=document.querySelector('.paket');
+ if(sampul){if(badge)sampul.appendChild(badge);if(paket)sampul.appendChild(paket);}
+ var wrap=document.querySelector('.wrap');if(wrap&&badge&&sampul){var b2=badge.cloneNode(true);wrap.insertBefore(b2,wrap.firstChild);}if(wrap&&paket&&sampul){var p2=paket.cloneNode(true);wrap.insertBefore(p2,wrap.firstChild);}
+ var nav=document.querySelector('nav'),musik=document.getElementById('musikBtn');
+ if(nav&&musik){musik.innerHTML='♪<small>Musik</small>';nav.appendChild(musik);}
+ var form=document.querySelector('form');
+ if(form&&'IntersectionObserver' in window){
+  new IntersectionObserver(function(es){document.body.classList.toggle('nav-sembunyi',es[0].isIntersecting);},{threshold:.08}).observe(form);
+ }
+ document.querySelectorAll('input,select,textarea').forEach(function(el){
+  el.addEventListener('focus',function(){document.body.classList.add('nav-sembunyi');});
+  el.addEventListener('blur',function(){document.body.classList.remove('nav-sembunyi');});
+ });
+})();
+</script>
+</body></html>
