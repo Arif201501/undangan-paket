@@ -182,7 +182,7 @@ Nadia &amp; Rizky · Contoh paket Rp15.000 · Masa aktif 1 tahun</footer>
 <noscript><style>#sampul{display:none}body{overflow:auto}nav{display:flex!important}</style></noscript>
 <script>
 const q=new URLSearchParams(location.search);
-const mentah=q.get('to')||'Bapak/Ibu/Saudara/i';const tamu=mentah.length>60?mentah.slice(0,59).trimEnd()+'…':mentah;
+const mentah=q.get('to')||'Bapak/Ibu/Saudara/i';const tamu=mentah;
 document.querySelectorAll('.nama-tamu').forEach(e=>e.textContent=tamu);
 const inp=document.getElementById('nama'); if(inp&&q.get('to')) inp.value=tamu;
 const audio=document.getElementById('musik');
@@ -247,6 +247,7 @@ document.getElementById('btnRSVP').addEventListener('click',()=>{
   document.getElementById('ucapan').value='';
 });
 </script>
+
 
 
 
