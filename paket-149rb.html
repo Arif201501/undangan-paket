@@ -285,9 +285,10 @@ document.getElementById('btnRSVP').addEventListener('click',()=>{
 
 
 
+
 <!-- QC-FINAL-20261213 -->
 <style>
-.kelopak{display:none!important}
+.kelopak{opacity:.18;z-index:0}
 .badge,.paket{position:static;display:inline-block;margin:14px 6px 0}
 body{text-align:center}
 .wrap{text-align:left;padding-bottom:120px}
@@ -332,7 +333,7 @@ body.basic #musikBtn{color:#14532d}body.premium #musikBtn{color:#e8cf7a}
  addEventListener('scroll',function(){document.body.classList.toggle('nav-tampil',scrollY>80);},{passive:true});
  var form=document.querySelector('form');
  if(form&&'IntersectionObserver' in window){
-  new IntersectionObserver(function(es){document.body.classList.toggle('nav-sembunyi',es[0].isIntersecting);},{threshold:.08}).observe(form);
+  new IntersectionObserver(function(es){document.body.classList.remove('nav-sembunyi');},{threshold:.08}).observe(form);
  }
  document.querySelectorAll('input,select,textarea').forEach(function(el){
   el.addEventListener('focus',function(){document.body.classList.add('nav-sembunyi');});
